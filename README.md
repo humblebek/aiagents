@@ -29,7 +29,8 @@ Without installing, put the same words after the npx command: `npx github:humble
 
 Keep the terminal window open while you use it. `xona setup` and `xona remove` change one thing in Claude
 Code: the plugin `xona@xona`, installed from `~/.xona/plugin`. If port 4777 is taken, Xona uses the next
-free one and the plugin follows. Tested on macOS only.
+free one and the plugin follows. The tests run on macOS, Windows and Linux;
+connecting to Claude Code itself has only been tried on macOS so far.
 
 ## How it works
 
