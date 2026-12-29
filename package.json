@@ -1,0 +1,47 @@
+{
+  "name": "xona",
+  "version": "0.1.0",
+  "description": "See your AI coding agents at work: every project is a floor of a live 3D building.",
+  "keywords": [
+    "claude-code",
+    "ai-agents",
+    "agents",
+    "dashboard",
+    "visualization",
+    "threejs"
+  ],
+  "homepage": "https://xona.digisolve.uz",
+  "bugs": "https://github.com/humblebek/aiagents/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/humblebek/aiagents.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "xona": "bin/xona.mjs"
+  },
+  "files": [
+    "bin",
+    "cli",
+    "server",
+    "shared",
+    "web",
+    "adapters",
+    ".claude-plugin"
+  ],
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node bin/xona.mjs start",
+    "demo": "node bin/xona.mjs demo",
+    "test": "node --test",
+    "site": "node scripts/site.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource-variable/unbounded": "^6.0.1",
+    "three": "^0.188.0"
+  }
+}

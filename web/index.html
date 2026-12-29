@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xona</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./vendor/onest/index.css">
+  <link rel="stylesheet" href="./vendor/unbounded/index.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/","xona/when":"./shared/when.mjs"}}</script>
+</head>
+<body>
+  <header id="top">
+    <h1><img src="./icon.svg" alt="" width="28" height="28">Xona</h1>
+    <nav id="nav"></nav>
+    <div id="meta"><span id="demo" hidden></span><p id="summary" role="status"></p><button id="lang" type="button"></button></div>
+  </header>
+  <main>
+    <section id="building" class="card view">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <div id="where"></div>
+      <div id="lift" role="group"></div>
+      <div id="tools" role="group"></div>
+      <p id="no3d" hidden></p>
+    </section>
+    <section id="agents" class="view" hidden></section>
+    <section id="schedule" class="view" hidden></section>
+    <section id="history" class="view" hidden></section>
+    <aside id="side"></aside>
+  </main>
+  <dialog id="dialog"></dialog>
+  <div id="tip" role="tooltip" hidden></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

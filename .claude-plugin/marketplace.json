@@ -1,0 +1,12 @@
+{
+  "name": "xona",
+  "owner": { "name": "Xona" },
+  "description": "Live 3D office for AI agents",
+  "plugins": [
+    {
+      "name": "xona",
+      "source": "./adapters/claude-code",
+      "description": "Sends Claude Code agent activity to a local Xona office"
+    }
+  ]
+}

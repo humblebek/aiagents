@@ -1,0 +1,5 @@
+{
+  "name": "xona",
+  "version": "0.1.0",
+  "description": "Sends Claude Code agent activity (never prompts, commands or file contents) to a local Xona office"
+}
