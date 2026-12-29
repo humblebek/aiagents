@@ -1,7 +1,7 @@
 // The demo without a server: the same office and planner run inside the page.
-import { demoCommon, demoRoster, demoRuns, demoSchedules, runDemo } from './server/demo.mjs';
-import { Office } from './server/office.mjs';
-import { Planner } from './server/planner.mjs';
+import { demoCommon, demoRoster, demoRuns, demoSchedules, runDemo } from '../server/demo.mjs';
+import { Office } from '../server/office.mjs';
+import { Planner } from '../server/planner.mjs';
 
 const office = new Office({ loadRoster: demoRoster, loadCommon: () => demoCommon, runs: demoRuns() });
 let timer = null, show = () => {};

@@ -76,9 +76,10 @@ function render() {
   ({ agents: agentsView, schedule: scheduleView, history: historyView })[view]?.($(view), ctx);
 }
 
-await Promise.all(["700 64px 'Unbounded Variable'", "600 52px 'Onest Variable'"].map((f) => document.fonts.load(f))).catch(() => {});
+// The scene paints names on walls and boards, so it needs these two fonts first. The text picks the subsets to load.
+const fonts = Promise.all(["700 64px 'Unbounded Variable'", "600 52px 'Onest Variable'"].map((f) => document.fonts.load(f, 'AaЯя'))).catch(() => {});
 try {
-  const { OfficeScene } = await import('./scene.js');
+  const [{ OfficeScene }] = await Promise.all([import('./scene.js'), fonts]);
   scene = new OfficeScene($('canvas'), $('labels'), { onRoom: goTo, onAgent: select });
 } catch (error) {
   console.error(error);
