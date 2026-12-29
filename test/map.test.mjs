@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import test from 'node:test';
 import { findRoom, programName, toEvent } from '../adapters/claude-code/scripts/map.mjs';
 
@@ -28,6 +28,7 @@ test('prompts, commands, contents and errors never reach the event', () => {
 
 test('program name skips variables and strange tokens', () => {
   assert.equal(programName('A=1 /usr/bin/git push'), 'git');
+  assert.equal(programName('C:\\tools\\git.exe push'), 'git');
   assert.equal(programName('"$(cat key)" x'), '');
 });
 
@@ -36,7 +37,7 @@ test('a linked worktree shares the room of its main repository', () => {
   mkdirSync(join(dir, 'app/.git/worktrees/beta'), { recursive: true });
   mkdirSync(join(dir, 'app/src'));
   mkdirSync(join(dir, 'app-beta'));
-  writeFileSync(join(dir, 'app-beta/.git'), `gitdir: ${dir}/app/.git/worktrees/beta\n`);
+  writeFileSync(join(dir, 'app-beta/.git'), `gitdir: ${dir.replaceAll(sep, '/')}/app/.git/worktrees/beta\n`);
   const main = findRoom(join(dir, 'app/src'));
   assert.equal(main.name, 'app');
   assert.equal(findRoom(join(dir, 'app-beta')).key, main.key);

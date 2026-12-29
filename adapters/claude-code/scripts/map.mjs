@@ -21,7 +21,7 @@ const KINDS = {
 export function programName(command) {
   for (const word of String(command ?? '').trim().split(/\s+/)) {
     if (word.includes('=')) continue;
-    const name = word.split('/').pop();
+    const name = word.split(/[\\/]/).pop().replace(/\.exe$/i, '');
     return /^[A-Za-z][\w.-]{0,23}$/.test(name) ? name : '';
   }
   return '';
@@ -59,7 +59,7 @@ export function findRoom(cwd) {
         const link = readFileSync(dotGit, 'utf8').match(/^gitdir:\s*(.+)$/m)?.[1].trim();
         const full = link && (isAbsolute(link) ? link : resolve(d, link));
         const main = full?.match(/^(.*)[\\/]\.git[\\/]worktrees[\\/]/)?.[1];
-        if (main) root = main;
+        if (main) root = resolve(main); // git writes forward slashes on Windows too
       }
       break;
     }
